@@ -8,7 +8,7 @@ Then, you should create a json file for each new fire type you want, or make a e
 ```JSON
 {
   "type": "smelter",
-  "subType": "smelter",
+  "sub_type": "smelter",
   "color": "0xc2ccd0",
   "damage": 0.5,
   "min_health": 1.0,
@@ -22,7 +22,7 @@ Then, you should create a json file for each new fire type you want, or make a e
 
 This decides what effects can offer by the java code, and you can check the [default effects](https://github.com/DSLM/Firewood/tree/master/src/main/resources/data/firewood/firewood_fire_effects) to see what you want.
 
-## subType
+## sub_type
 
 This is the unique id for the effects with the same type, and same sub types will make one of them be covered.
 
