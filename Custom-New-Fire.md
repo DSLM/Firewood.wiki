@@ -56,4 +56,37 @@ The trigger mob of the fire will get the Fired Flesh effect, and during this per
 
 ## target_limit
 
-The default value of `target_limit` is 2147483647. This is how many targets(ex. mobs, blocks, which depends on the fire type) it will check in each tick. The cache data of the check is save in the fire(ex. fire block, lantern block, lantern item). If another mob trigger the effect before it finishes its cache, the fire will ignore all the things(damage, min_health and cooldown) of this effect during the trigger calculation.
+The default value of `target_limit` is `2147483647`. This is how many targets(ex. mobs, blocks, which depends on the fire type) it will check in each tick. The cache data of the check is save in the fire(ex. fire block, lantern block, lantern item). If another mob trigger the effect before it finishes its cache, the fire will ignore all the things(damage, min_health and cooldown) of this effect during the trigger calculation.
+
+# Potion Type
+
+```JSON
+{
+  "type": "potion",
+  "sub_type": "potion",
+  "color": "0x000000",
+  "damage": 0.1,
+  "process": 1,
+  "range": -1,
+  "blacklist": false,
+  "list": ["minecraft:water"],
+  "color_mixed": 0.5,
+  "effect_multi": 0.5,
+  "to_enemy": true
+}
+```
+
+## blacklist
+The default value is `true`. This is a boolean value to define whether `list` is a blacklist.
+
+## list
+The default list is a empty list. This is the list of potion registry names. It will only influence the creative tab and potion tinder recipe, if you add the banned potion by normal tinder recipe or NBT editor, it will still work.
+
+## color_mixed
+The default value is `0`. This is the ratio of fire effect color and potion color, `0` means 0% fire effect color and 100% potion color; `0.5` means 50% fire effect color and 50% potion color; `1` means 100% fire effect color and 0% potion color.
+
+## effect_multi
+The default value is `1`. The effects of instantaneous potions will be multiplied by this value, and the lengths of other potions will be multiplied by this value.
+
+## to_enemy
+The default value is `false`. If false, potion will actives on the targets; otherwise, potion will actives on the enemy that target mobs are attacking if the Fired Flesh effect still exists.
