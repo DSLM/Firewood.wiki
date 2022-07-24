@@ -90,3 +90,146 @@ The default value is `1`. The effects of instantaneous potions will be multiplie
 
 ## to_enemy
 The default value is `false`. If false, potion will actives on the targets; otherwise, potion will actives on the enemy that target mobs are attacking if the Fired Flesh effect still exists.
+
+# Mob Effect Type
+
+```JSON
+  "type": "mob_effect",
+  "sub_type": "judgement",
+  "color": "0xc99298",
+  "damage": 0.1,
+  "process": 1,
+  "range": -1,
+  "cooldown": 200,
+  "effects": [
+  ],
+  "effects_to_enemy": [
+    {
+      "Ambient": 0,
+      "Amplifier": 0,
+      "CurativeItems": [
+        {
+          "Count": 1,
+          "id": "minecraft:milk_bucket"
+        }
+      ],
+      "Duration": 4800,
+      "ShowIcon": 1,
+      "ShowParticles": 1,
+      "forge:id": "minecraft:levitation"
+    }
+  ]
+```
+
+## effects
+The default list is a empty list. This is the list of effects which will influence the mobs in the range. The following is a example of levitation effect and the key name explain everything.
+
+```JSON
+{
+  "Ambient": 0,
+  "Amplifier": 0,
+  "CurativeItems": [
+    {
+      "Count": 1,
+      "id": "minecraft:milk_bucket"
+    }
+  ],
+  "Duration": 4800,
+  "ShowIcon": true,
+  "ShowParticles": true,
+  "forge:id": "minecraft:levitation"
+}
+```
+
+## effects_to_enemy
+The default list is a empty list. This is the list of effects which will influence the enemy that target mobs are attacking if the Fired Flesh effect still exists. The following is a example of levitation effect and the key name explain everything.
+
+```JSON
+{
+  "Ambient": 0,
+  "Amplifier": 0,
+  "CurativeItems": [
+    {
+      "Count": 1,
+      "id": "minecraft:milk_bucket"
+    }
+  ],
+  "Duration": 4800,
+  "ShowIcon": true,
+  "ShowParticles": true,
+  "forge:id": "minecraft:levitation"
+}
+```
+
+# Teleport Type
+
+```JSON
+{
+  "type": "teleport",
+  "sub_type": "teleport",
+  "color": "0x336666",
+  "damage": 1,
+  "process": 1,
+  "range": -1,
+  "cooldown": 200,
+  "dim_from_blacklist": true,
+  "dim_from_list": [],
+  "dim_to_blacklist": true,
+  "dim_to_list": []
+}
+```
+
+## dim_from_blacklist
+The default value is `true`. This is a boolean value to define whether `dim_from_list` is a blacklist.
+
+## dim_from_list
+The default list is a empty list. This is the list of dimension registry names. It will only work when the teleport effects are triggered and check whether the current dimension is legal, exclude the crafting step.
+
+## dim_to_blacklist
+The default value is `true`. This is a boolean value to define whether `dim_to_list` is a blacklist.
+
+## dim_to_list
+The default list is a empty list. This is the list of dimension registry names. It will only work when the teleport effects are triggered and check whether the target dimension is legal, exclude the crafting step.
+
+# Set Block Name Type
+
+```JSON
+{
+  "type": "set_block_name",
+  "sub_type": "rainbow",
+  "color": "0x70f3ff",
+  "damage": 0.1,
+  "process": 1,
+  "range": 2,
+  "target_limit": 5,
+  "cooldown": 10,
+  "order": [
+    ["green"],
+    "lime",
+    "yellow",
+    "orange",
+    "red",
+    "pink",
+    "magenta",
+    "purple",
+    "blue",
+    "cyan",
+    "light_blue",
+    "white",
+    "light_gray",
+    "gray",
+    "black",
+    "brown"
+  ],
+  "checkOrder": [
+    10,
+    12
+  ]
+}
+```
+
+## order
+
+The default list is a empty list. This is the order that how fire transform blocks. If the element of the list is a single string, it will be conversed to a list with a single string automatically. (_In other words, `order` is a list of lists of strings._)
+
+For example, there is a
