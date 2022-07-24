@@ -232,8 +232,10 @@ The default list is a empty list. This is the list of dimension register names. 
 
 The default list is a empty list. This is the order that how fire transform blocks. If the element of the list is a single string, it will be conversed to a list with a single string at first and empty strings `""` in the rest part automatically. (_In other words, `order` is a list of lists of strings._)
 
-For example, there is a green wool with register name `minecraft:green_wool`, the fire will try to replace `green` to `lime`, and `wool` to `concrete`; now we get a register name `minecraft:lime_concrete` and the fire will check whether the block with the name exists; if exists, it will replace to new block and try to keep the block states(safe); if there is a block entity, it will try to copy the data(unsafe, may make trouble).
+For example, there is a green wool with register name `minecraft:green_wool`; the fire will try to replace `green` to `lime`, and `wool` to `concrete`; now we get a register name `minecraft:lime_concrete` and the fire will check whether the block with the name exists; if exists, it will replace to new block and try to keep the block states(safe); if there is a block entity, it will try to copy the data(unsafe, may make trouble).
 
 For next line, it will replace `lime` to `yellow`, but it will never replace the second column, because it won't replace to or from empty strings `""`.
 
 Because you cannot control each transform finely, you may want to add some blocks to the blacklist in config.
+
+## checkOrder
