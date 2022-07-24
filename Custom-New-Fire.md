@@ -221,7 +221,7 @@ The default list is a empty list. This is the list of dimension register names. 
     "black",
     "brown"
   ],
-  "checkOrder": [
+  "check_order": [
     10,
     12
   ]
@@ -236,6 +236,24 @@ For example, there is a green wool with register name `minecraft:green_wool`; th
 
 For next line, it will replace `lime` to `yellow`, but it will never replace the second column, because it won't replace to or from empty strings `""`.
 
+The next line of last line is the first line.
+
 Because you cannot control each transform finely, you may want to add some blocks to the blacklist in config.
 
-## checkOrder
+## check_order
+
+The default list is a empty list. This list define which line of `order` list should be check first. In the following example, if we have a light blue wool with register name `minecraft:light_blue_wool` and without `check_order`, it will become `minecraft:light_gray_wool` rather than `minecraft:white_wool`; the `check_order` asks the fire to check line 2 (["light_blue"]) to line 3 (["white"]) first (NOTE: first line is line 0), then line 4 (["light_gray"]) to line 0 (["blue"]), and finally the rest parts.
+
+```JSON
+  "order": [
+    "blue",
+    "gray",
+    "light_blue",
+    "white",
+    "light_gray"
+  ],
+  "check_order": [
+    2,
+    4
+  ]
+```
